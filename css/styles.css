@@ -17,7 +17,7 @@
 
 :root {
   /* grosor del borde del globo del hero (1 unidad --u), compartido por otros bordes */
-  --bw: clamp(1px, min(calc(100vw / 908), calc(100vh / 470)), 2.2px);
+  --bw: clamp(2px, min(calc(100vw / 480), calc(100vh / 256)), 4px);
   --g: #ABD125;
   --m: #E51A54;
   --t: #007A87;
@@ -904,7 +904,7 @@ textarea::placeholder { color: #d9d9d4; }
 
   .step--2 .step-label { left: 740px; top: 375px; padding: 0 20px 0 64px; }
   .step--2 .step-num   { left: 642px; top: 331px; }
-  .step--2 .step-text  { left: 804px; top: 446px; }
+  .step--2 .step-text  { left: 804px; top: 446px; max-height: 70px; }
 
   .step--3 .step-label { left: 398px; top: 550px; padding: 0 20px 0 65px; }
   .step--3 .step-num   { left: 300px; top: 506px; }

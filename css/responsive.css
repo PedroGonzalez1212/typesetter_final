@@ -187,7 +187,7 @@
 
 /* ---------- Tablet ---------- */
 @media (min-width: 768px) and (max-width: 1023px) {
-  :root { --bw: calc((100vw - 330px) / 486); }
+  :root { --bw: calc((100vw - 330px) / 240); }
   .hero-content {
     --u: calc((100vw - 330px) / 486);
     gap: calc(var(--u) * 80);
@@ -197,7 +197,7 @@
 
 /* ---------- Mobile ---------- */
 @media (max-width: 767px) {
-  :root { --bw: min(calc((100vw - 48px) / 370), 1.3px); }
+  :root { --bw: min(calc((100vw - 48px) / 200), 2.5px); }
 
   /* Hero */
   .hero-bands { height: 32px; }
