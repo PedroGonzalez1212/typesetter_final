@@ -201,6 +201,9 @@
 
   /* Hero */
   .hero-bands { height: 32px; }
+  .lang-switch { --lh: 28px; right: 16px; bottom: 16px; }
+  .lang-switch--top { bottom: auto; top: calc(32px + 24px); right: 28px; }
+  .lang-opt { min-width: 40px; font-size: 14px; }
   .band--first::after,
   .band--last::after { width: 64px; height: 64px; }
   .band--first::after { background: radial-gradient(circle at 100% 100%, transparent 64px, var(--g) 64.5px); }

@@ -14,6 +14,9 @@
   const PAGE_W = 1244;
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
+  // textos dinámicos traducibles (js/i18n.js se carga antes)
+  const tr = (key, fallback) => (window.TTS ? window.TTS.t(key, fallback) : fallback);
+
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
@@ -632,14 +635,14 @@
     ev.preventDefault();
     if (sending) return;
     if (!validateForm()) {
-      setStatus('Please fill in your name, a valid e-mail, a service and a message.');
+      setStatus(tr('form.invalid', 'Please fill in your name, a valid e-mail, a service and a message.'));
       return;
     }
     sending = true;
     // aria-disabled (no disabled) para que el foco no se pierda
     sendBtn.setAttribute('aria-disabled', 'true');
-    sendBtn.innerHTML = '<span class="send-label">Sending…</span>';
-    setStatus('Sending…', true);
+    sendBtn.innerHTML = '<span class="send-label">' + tr('form.sending', 'Sending…') + '</span>';
+    setStatus(tr('form.sending', 'Sending…'), true);
 
     // los chips marcados viajan juntos en el campo "service"
     serviceValue.value = $$('input:checked', serviceChips)
@@ -658,17 +661,17 @@
     }
 
     if (!res || res.success !== true) {
-      sendBtn.innerHTML = '<span class="send-label">Send</span>';
+      sendBtn.innerHTML = '<span class="send-label">' + tr('c.send', 'Send') + '</span>';
       sendBtn.removeAttribute('aria-disabled');
       sending = false;
-      setStatus((res && res.message) || 'We couldn’t send your message. Please try again or email us directly.');
+      setStatus((res && res.message) || tr('form.fail', 'We couldn’t send your message. Please try again or email us directly.'));
       return;
     }
 
     contactForm.reset();
     syncServiceOther();
     sendBtn.removeAttribute('aria-disabled');
-    setStatus('Thank you, your message has been sent.', true);
+    setStatus(tr('form.ok', 'Thank you, your message has been sent.'), true);
     const rings = [[COL.g, 256], [COL.m, 208], [COL.t, 160], [COL.o, 112], ['#fff', 64]];
     const T = 1.4;
     sendBtn.textContent = '';
@@ -683,12 +686,12 @@
     });
     const done = document.createElement('span');
     done.className = 'send-done';
-    done.textContent = 'Sent';
+    done.textContent = tr('form.sent', 'Sent');
     done.style.animation = `sentIn .35s cubic-bezier(.34,1.6,.5,1) ${T}s both`;
     sendBtn.appendChild(done);
 
     setTimeout(() => {
-      sendBtn.innerHTML = '<span class="send-label">Send</span>';
+      sendBtn.innerHTML = '<span class="send-label">' + tr('c.send', 'Send') + '</span>';
       sending = false;
     }, 4200);
   });
@@ -777,11 +780,11 @@
 
     video.addEventListener('playing', () => {
       videoBox.classList.add('is-playing');
-      playBtn.setAttribute('aria-label', 'Pause video');
+      playBtn.setAttribute('aria-label', tr('video.pause', 'Pause video'));
     });
     video.addEventListener('pause', () => {
       videoBox.classList.remove('is-playing');
-      playBtn.setAttribute('aria-label', 'Play video');
+      playBtn.setAttribute('aria-label', tr('video.play', 'Play video'));
     });
 
     playBtn.addEventListener('click', () => {
@@ -794,23 +797,36 @@
       }
     });
 
-    // subtítulos (CC): ocultos por defecto, el botón los activa
-    const ccTrack = video.textTracks[0];
-    if (ccTrack) ccTrack.mode = 'hidden';
+    // subtítulos (CC): ocultos por defecto, el botón los activa.
+    // Hay una pista por idioma; se muestra la del idioma de la página.
+    let ccOn = false;
+    const allTracks = () => Array.from(video.textTracks);
+    const syncCC = () => {
+      const lang = document.documentElement.lang || 'en';
+      const cur = allTracks().find(t => t.language === lang) || allTracks()[0];
+      allTracks().forEach(t => { t.mode = ccOn && t === cur ? 'showing' : 'hidden'; });
+      ccBtn.classList.toggle('is-on', ccOn);
+      ccBtn.setAttribute('aria-pressed', String(ccOn));
+    };
+    syncCC();
     ccBtn.addEventListener('click', () => {
-      const t = video.textTracks[0];
-      if (!t) return;
-      const on = t.mode !== 'showing';
-      t.mode = on ? 'showing' : 'hidden';
-      ccBtn.classList.toggle('is-on', on);
-      ccBtn.setAttribute('aria-pressed', String(on));
+      if (!allTracks().length) return;
+      ccOn = !ccOn;
+      syncCC();
     });
 
     soundBtn.addEventListener('click', () => {
       video.muted = !video.muted;
       // el texto visible ya dice el estado (sin aria-pressed para no duplicarlo)
       soundBtn.classList.toggle('is-on', !video.muted);
-      soundBtn.textContent = video.muted ? 'Sound off' : 'Sound on';
+      soundBtn.textContent = video.muted ? tr('video.soundoff', 'Sound off') : tr('video.soundon', 'Sound on');
+    });
+
+    // cambio de idioma: textos del video según su estado actual
+    document.addEventListener('tts:lang', () => {
+      syncCC();
+      soundBtn.textContent = video.muted ? tr('video.soundoff', 'Sound off') : tr('video.soundon', 'Sound on');
+      playBtn.setAttribute('aria-label', video.paused ? tr('video.play', 'Play video') : tr('video.pause', 'Pause video'));
     });
 
     const onReduceChange = () => {

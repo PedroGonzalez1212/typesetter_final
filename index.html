@@ -111,7 +111,7 @@
 </head>
 <body>
 
-<a class="skip-link" href="#main-content">Skip to main content</a>
+<a class="skip-link" href="#main-content" data-i18n="skip">Skip to main content</a>
 
 <div class="stage" id="stage">
   <div class="page" id="page">
@@ -122,6 +122,11 @@
     <!-- ============ HERO ============ -->
     <header class="hero" id="hero" data-screen-label="Hero">
       <div class="hero-inner">
+        <div class="lang-switch lang-switch--top" id="langSwitch" role="group" aria-label="Language" data-lang="en">
+          <span class="lang-thumb" aria-hidden="true"></span>
+          <button class="lang-opt" type="button" data-lang="en" lang="en" aria-pressed="true" aria-label="English"><span>EN</span></button>
+          <button class="lang-opt" type="button" data-lang="es" lang="es" aria-pressed="false" aria-label="Español"><span>ES</span></button>
+        </div>
         <div class="hero-bands">
           <div class="band band--first" style="--c:var(--g)"></div>
           <div class="band" style="--c:var(--m)"></div>
@@ -136,16 +141,16 @@
               <svg class="hero-bubble-shape" viewBox="0 0 281 128" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M19 1.5H263.5A16 16 0 0 1 279.5 17.5V98A16 16 0 0 1 263.5 114H20L3 126.5V17.5A16 16 0 0 1 19 1.5Z"/>
               </svg>
-              <h1 class="hero-title"><span>Making global<br><span class="nowrap">communication <b>easy</b></span></span></h1>
+              <h1 class="hero-title" data-i18n="hero.title"><span>Making global<br><span class="nowrap">communication <b>easy</b></span></span></h1>
             </div>
           </div>
 
-          <nav class="hero-nav at-top" id="nav" aria-label="Main">
+          <nav class="hero-nav at-top" id="nav" aria-label="Main" data-i18n-attr="aria-label:nav.aria">
             <ul>
-              <li><a class="nav-link" href="#services" style="--c:var(--g)"><span class="nav-bar"></span><span class="nav-pill"></span><span class="nav-dot"></span><span class="nav-label">Services</span></a></li>
-              <li><a class="nav-link" href="#methodology" style="--c:var(--m)"><span class="nav-bar"></span><span class="nav-pill"></span><span class="nav-dot"></span><span class="nav-label">Methodology</span></a></li>
-              <li><a class="nav-link" href="#brand-evolution" style="--c:var(--t)"><span class="nav-bar"></span><span class="nav-pill"></span><span class="nav-dot"></span><span class="nav-label">Our Brand Evolution</span></a></li>
-              <li><a class="nav-link" href="#contact" style="--c:var(--o)"><span class="nav-bar"></span><span class="nav-pill"></span><span class="nav-dot"></span><span class="nav-label">Contact Us</span></a></li>
+              <li><a class="nav-link" href="#services" style="--c:var(--g)"><span class="nav-bar"></span><span class="nav-pill"></span><span class="nav-dot"></span><span class="nav-label" data-i18n="nav.services">Services</span></a></li>
+              <li><a class="nav-link" href="#methodology" style="--c:var(--m)"><span class="nav-bar"></span><span class="nav-pill"></span><span class="nav-dot"></span><span class="nav-label" data-i18n="nav.method">Methodology</span></a></li>
+              <li><a class="nav-link" href="#brand-evolution" style="--c:var(--t)"><span class="nav-bar"></span><span class="nav-pill"></span><span class="nav-dot"></span><span class="nav-label" data-i18n="nav.brand">Our Brand Evolution</span></a></li>
+              <li><a class="nav-link" href="#contact" style="--c:var(--o)"><span class="nav-bar"></span><span class="nav-pill"></span><span class="nav-dot"></span><span class="nav-label" data-i18n="nav.contact">Contact Us</span></a></li>
             </ul>
           </nav>
         </div>
@@ -157,42 +162,42 @@
 
     <!-- ============ EXPERTISE ============ -->
     <section class="expertise" id="services" data-screen-label="Expertise" aria-labelledby="expertise-heading">
-      <h2 class="expertise-title" id="expertise-heading">Expertise</h2>
+      <h2 class="expertise-title" id="expertise-heading" data-i18n="ex.title">Expertise</h2>
 
       <div class="ex-grid" id="exGrid">
         <article class="ex-card" style="--c:var(--o)">
           <div class="ex-body">
-            <h3 class="ex-title"><button class="ex-toggle" type="button" aria-expanded="false" aria-controls="ex-more-1">e-Learning<br>&amp; Video</button></h3>
+            <h3 class="ex-title"><button class="ex-toggle" type="button" aria-expanded="false" aria-controls="ex-more-1" data-i18n="ex1.title">e-Learning<br>&amp; Video</button></h3>
             <div class="ex-more" id="ex-more-1">
-              <p class="ex-sub">e-Learning Courses, AI Capsules, Motion Graphics, Corporate Assets, Training Experiences.</p>
-              <p class="ex-desc">Video and digital content are at the heart of today's communication. We create and adapt engaging experiences that help you teach, inform, present, communicate, and entertain. From the initial idea to final production, we turn your messages into content that connects with your audience.</p>
+              <p class="ex-sub" data-i18n="ex1.sub">e-Learning Courses, AI Capsules, Motion Graphics, Corporate Assets, Training Experiences.</p>
+              <p class="ex-desc" data-i18n="ex1.desc">Video and digital content are at the heart of today's communication. We create and adapt engaging experiences that help you teach, inform, present, communicate, and entertain. From the initial idea to final production, we turn your messages into content that connects with your audience.</p>
             </div>
           </div>
         </article>
         <article class="ex-card" style="--c:var(--t)">
           <div class="ex-body">
-            <h3 class="ex-title"><button class="ex-toggle" type="button" aria-expanded="false" aria-controls="ex-more-2">Brand<br>&amp; Marketing</button></h3>
+            <h3 class="ex-title"><button class="ex-toggle" type="button" aria-expanded="false" aria-controls="ex-more-2" data-i18n="ex2.title">Brand<br>&amp; Marketing</button></h3>
             <div class="ex-more" id="ex-more-2">
-              <p class="ex-sub">Visual Identity, Websites, Landing Pages, Social Media Campaigns, Analytics.</p>
-              <p class="ex-desc">A brand is built through multiple elements that need to work together: messaging, visual identity, content, and marketing assets. We help you create a consistent brand experience across every touchpoint, making sure every detail reflects your essence, strengthens your identity, and sets you apart.</p>
+              <p class="ex-sub" data-i18n="ex2.sub">Visual Identity, Websites, Landing Pages, Social Media Campaigns, Analytics.</p>
+              <p class="ex-desc" data-i18n="ex2.desc">A brand is built through multiple elements that need to work together: messaging, visual identity, content, and marketing assets. We help you create a consistent brand experience across every touchpoint, making sure every detail reflects your essence, strengthens your identity, and sets you apart.</p>
             </div>
           </div>
         </article>
         <article class="ex-card" style="--c:var(--g)">
           <div class="ex-body">
-            <h3 class="ex-title"><button class="ex-toggle" type="button" aria-expanded="false" aria-controls="ex-more-3">Digital<br>Accessibility</button></h3>
+            <h3 class="ex-title"><button class="ex-toggle" type="button" aria-expanded="false" aria-controls="ex-more-3" data-i18n="ex3.title">Digital<br>Accessibility</button></h3>
             <div class="ex-more" id="ex-more-3">
-              <p class="ex-sub">Document Remediation, Large Print, Alt Text, Audio Description, Closed Captions.</p>
-              <p class="ex-desc">Removing barriers and meeting inclusion standards is no longer optional, it's essential. We take that responsibility seriously, helping you ensure your content can be understood and used by everyone, regardless of how they access information.</p>
+              <p class="ex-sub" data-i18n="ex3.sub">Document Remediation, Large Print, Alt Text, Audio Description, Closed Captions.</p>
+              <p class="ex-desc" data-i18n="ex3.desc">Removing barriers and meeting inclusion standards is no longer optional, it's essential. We take that responsibility seriously, helping you ensure your content can be understood and used by everyone, regardless of how they access information.</p>
             </div>
           </div>
         </article>
         <article class="ex-card" style="--c:var(--m)">
           <div class="ex-body">
-            <h3 class="ex-title"><button class="ex-toggle" type="button" aria-expanded="false" aria-controls="ex-more-4">Content<br>Globalization</button></h3>
+            <h3 class="ex-title"><button class="ex-toggle" type="button" aria-expanded="false" aria-controls="ex-more-4" data-i18n="ex4.title">Content<br>Globalization</button></h3>
             <div class="ex-more" id="ex-more-4">
-              <p class="ex-sub">Translation, Multilingual DTP, Video Localization, Subtitling, Voice-over, Dubbing.</p>
-              <p class="ex-desc">We make sure your content connects with every audience, adapting to different languages, cultures, and markets, regardless of its format or medium. We take care of every message so it stays true to your original intent, preserves your brand's voice, and makes the same impact wherever it goes.</p>
+              <p class="ex-sub" data-i18n="ex4.sub">Translation, Multilingual DTP, Video Localization, Subtitling, Voice-over, Dubbing.</p>
+              <p class="ex-desc" data-i18n="ex4.desc">We make sure your content connects with every audience, adapting to different languages, cultures, and markets, regardless of its format or medium. We take care of every message so it stays true to your original intent, preserves your brand's voice, and makes the same impact wherever it goes.</p>
             </div>
           </div>
         </article>
@@ -207,8 +212,8 @@
               <g class="ic-2"><path d="M10 27h24a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H21l-8 7v-7h-3a5 5 0 0 1-5-5V32a5 5 0 0 1 5-5z"/><path d="M16 46l6-13.5L28 46M18.2 41h7.6" fill="none"/></g>
             </svg>
           </div>
-          <h3 class="feature-title">Any Language</h3>
-          <p class="feature-text">Our team of skilled linguists and translators makes it possible for your messages to reach audiences <b>anywhere</b> in the world. We work across cultures and writing systems, from left to right and right to left, making sure <b>nothing gets lost in translation</b> and every piece of content stays true to its original intent.</p>
+          <h3 class="feature-title" data-i18n="f1.title">Any Language</h3>
+          <p class="feature-text" data-i18n="f1.text">Our team of skilled linguists and translators makes it possible for your messages to reach audiences <b>anywhere</b> in the world. We work across cultures and writing systems, from left to right and right to left, making sure <b>nothing gets lost in translation</b> and every piece of content stays true to its original intent.</p>
         </div>
 
         <div class="feature feature--format" style="--c:var(--m)">
@@ -221,8 +226,8 @@
               <g class="ic-4"><rect x="21" y="37" width="25" height="20" rx="2.5"/><path d="M30 42.5v9.5l8-4.75z"/></g>
             </svg>
           </div>
-          <h3 class="feature-title">Every Format</h3>
-          <p class="feature-text">Today’s diverse media and platforms don’t intimidate us, <b>they inspire us.</b> We take ownership of every project, no matter how complex, and stay up to date with the latest developments in communication and the ways people create, share, and consume content. Whatever the challenge, <b>we’re ready to <span class="nowrap">take it on.</span></b></p>
+          <h3 class="feature-title" data-i18n="f2.title">Every Format</h3>
+          <p class="feature-text" data-i18n="f2.text">Today’s diverse media and platforms don’t intimidate us, <b>they inspire us.</b> We take ownership of every project, no matter how complex, and stay up to date with the latest developments in communication and the ways people create, share, and consume content. Whatever the challenge, <b>we’re ready to <span class="nowrap">take it on.</span></b></p>
         </div>
 
         <div class="feature feature--tools" style="--c:var(--o)">
@@ -234,55 +239,56 @@
               <g class="ic-3"><path d="M34.93 47.00L35.71 48.85L38.83 49.05L38.83 52.95L35.71 53.15L34.93 55.00L33.72 56.60L35.10 59.40L31.73 61.35L29.99 58.75L28.00 59.00L26.01 58.75L24.27 61.35L20.90 59.40L22.28 56.60L21.07 55.00L20.29 53.15L17.17 52.95L17.17 49.05L20.29 48.85L21.07 47.00L22.28 45.40L20.90 42.60L24.27 40.65L26.01 43.25L28.00 43.00L29.99 43.25L31.73 40.65L35.10 42.60L33.72 45.40Z"/><circle cx="28" cy="51" r="3.6"/></g>
             </svg>
           </div>
-          <h3 class="feature-title">All Tools</h3>
-          <p class="feature-text">There’s one thing we all have in common: we’re always learning. We love <b>exploring</b> new technologies, <b>mastering</b> new tools, and <b>finding</b> better ways to get things done. If we already know what you need, we’re ready to go. If we don’t, we’re up for the <b>challenge of learning it.</b></p>
+          <h3 class="feature-title" data-i18n="f3.title">All Tools</h3>
+          <p class="feature-text" data-i18n="f3.text">There’s one thing we all have in common: we’re always learning. We love <b>exploring</b> new technologies, <b>mastering</b> new tools, and <b>finding</b> better ways to get things done. If we already know what you need, we’re ready to go. If we don’t, we’re up for the <b>challenge of learning it.</b></p>
         </div>
       </div>
     </section>
 
     <!-- ============ METHODOLOGY ============ -->
     <section class="method" id="methodology" data-screen-label="Methodology" aria-labelledby="method-heading">
-      <h2 class="method-title" id="method-heading">Methodology</h2>
+      <h2 class="method-title" id="method-heading" data-i18n="method.title">Methodology</h2>
 
       <div class="steps">
         <div class="step step--1" style="--c:var(--g);--fg:var(--ink)">
-          <h3 class="step-label">Explore</h3>
+          <h3 class="step-label" data-i18n="s1.label">Explore</h3>
           <div class="step-num">01</div>
-          <p class="step-text">Before we propose, we understand. We get to know your goals, audience, content and context, and spot gaps before they become problems.</p>
+          <p class="step-text" data-i18n="s1.text">Before we propose, we understand. We get to know your goals, audience, content and context, and spot gaps before they become problems.</p>
         </div>
         <div class="step step--2" style="--c:var(--t)">
-          <h3 class="step-label">Design</h3>
+          <h3 class="step-label" data-i18n="s2.label">Design</h3>
           <div class="step-num">02</div>
-          <p class="step-text">We map out the workflow, the team and the timeline, and tell you exactly what we need from you.</p>
+          <p class="step-text" data-i18n="s2.text">We map out the workflow, the team and the timeline, and tell you exactly what we need from you.</p>
         </div>
         <div class="step step--3" style="--c:var(--m)">
-          <h3 class="step-label">Produce</h3>
+          <h3 class="step-label" data-i18n="s3.label">Produce</h3>
           <div class="step-num">03</div>
-          <p class="step-text">Let’s make it happen. We bring together the right skills to write, design, translate, produce and build, in any language, format and channel.</p>
+          <p class="step-text" data-i18n="s3.text">Let’s make it happen. We bring together the right skills to write, design, translate, produce and build, in any language, format and channel.</p>
         </div>
         <div class="step step--4" style="--c:var(--o);--fg:var(--ink)">
-          <h3 class="step-label">Deliver &amp; Improve</h3>
+          <h3 class="step-label" data-i18n="s4.label">Deliver &amp; Improve</h3>
           <div class="step-num">04</div>
-          <p class="step-text">On time and ready to use. Then we look at what worked, from your feedback to campaign results, to make the next project even better.</p>
+          <p class="step-text" data-i18n="s4.text">On time and ready to use. Then we look at what worked, from your feedback to campaign results, to make the next project even better.</p>
         </div>
       </div>
     </section>
 
     <!-- ============ BRAND EVOLUTION + CONTACT ============ -->
     <section class="showcase" aria-labelledby="brand-evolution">
-      <h2 class="showcase-title" id="brand-evolution" data-screen-label="Brand Evolution">Our Brand Evolution</h2>
+      <h2 class="showcase-title" id="brand-evolution" data-screen-label="Brand Evolution" data-i18n="brand.title">Our Brand Evolution</h2>
       <div class="video" id="brandVideo">
-        <video class="video-media" muted playsinline loop preload="metadata" poster="assets/video/tts-intro-poster.jpg" aria-label="The Typesetter brand evolution video: a voice-over and on-screen text tell how the brand grew over 20 years, from its first logo to the new identity, ending with “Making global communication easy.”">
+        <video class="video-media" data-i18n-attr="aria-label:video.aria" muted playsinline loop preload="metadata" poster="assets/video/tts-intro-poster.jpg" aria-label="The Typesetter brand evolution video: a voice-over and on-screen text tell how the brand grew over 20 years, from its first logo to the new identity, ending with “Making global communication easy.”">
           <source data-src="assets/video/tts-intro-1080.webm" type="video/webm" media="(min-width: 768px)">
           <source data-src="assets/video/tts-intro-1080.mp4" type="video/mp4" media="(min-width: 768px)">
           <source data-src="assets/video/tts-intro-720.mp4" type="video/mp4">
           <track kind="captions" src="assets/video/tts-intro-captions.vtt" srclang="en" label="English">
+          <track kind="captions" src="assets/video/tts-intro-captions-es.vtt" srclang="es" label="Español">
         </video>
-        <button class="video-play" type="button" aria-label="Play video">
+        <button class="video-play" type="button" aria-label="Play video" data-i18n-attr="aria-label:video.play">
           <svg width="104" height="118" viewBox="0 0 104 118" aria-hidden="true"><path d="M8 14 Q8 2 19 8 L96 52 Q104 59 96 66 L19 110 Q8 116 8 104 Z" fill="#C1C1C1" stroke="#C1C1C1" stroke-width="8" stroke-linejoin="round"/></svg>
         </button>
-        <button class="video-cc" type="button" aria-pressed="false" aria-label="Closed captions">CC</button>
-        <button class="video-sound" type="button">Sound off</button>
+        <button class="video-cc" type="button" aria-pressed="false" aria-label="Closed captions" data-i18n-attr="aria-label:video.cc">CC</button>
+        <button class="video-sound" type="button" data-i18n="video.soundoff">Sound off</button>
       </div>
 
       <div class="stripes" aria-hidden="true">
@@ -293,39 +299,39 @@
       </div>
 
       <div class="contact" id="contact" data-screen-label="Contact">
-        <h2 class="contact-title" id="contact-heading">Contact us</h2>
+        <h2 class="contact-title" id="contact-heading" data-i18n="contact.title">Contact us</h2>
         <form class="contact-form" id="contactForm" aria-labelledby="contact-heading" action="https://api.web3forms.com/submit" method="POST" novalidate>
           <input type="hidden" name="access_key" value="090d9281-b4d4-4661-9116-a260f2d35d1e">
           <input type="hidden" name="subject" value="New contact from The Typesetter website">
           <input type="hidden" name="from_name" value="The Typesetter Website">
-          <label class="sr-only" for="fieldName">Name</label>
-          <input class="field" id="fieldName" name="name" placeholder="Name" autocomplete="name" required>
-          <label class="sr-only" for="fieldEmail">E-mail</label>
-          <input class="field" id="fieldEmail" name="email" type="email" placeholder="E-mail" autocomplete="email" required>
+          <label class="sr-only" for="fieldName" data-i18n="c.name">Name</label>
+          <input class="field" id="fieldName" name="name" placeholder="Name" data-i18n-attr="placeholder:c.name" autocomplete="name" required>
+          <label class="sr-only" for="fieldEmail" data-i18n="c.email">E-mail</label>
+          <input class="field" id="fieldEmail" name="email" type="email" placeholder="E-mail" data-i18n-attr="placeholder:c.email" autocomplete="email" required>
           <div class="field-row">
-            <label class="sr-only" for="fieldPhone">Phone</label>
-            <input class="field" id="fieldPhone" name="phone" type="tel" placeholder="Phone" autocomplete="tel">
-            <label class="sr-only" for="fieldCompany">Company</label>
-            <input class="field" id="fieldCompany" name="company" placeholder="Company" autocomplete="organization">
+            <label class="sr-only" for="fieldPhone" data-i18n="c.phone">Phone</label>
+            <input class="field" id="fieldPhone" name="phone" type="tel" placeholder="Phone" data-i18n-attr="placeholder:c.phone" autocomplete="tel">
+            <label class="sr-only" for="fieldCompany" data-i18n="c.company">Company</label>
+            <input class="field" id="fieldCompany" name="company" placeholder="Company" data-i18n-attr="placeholder:c.company" autocomplete="organization">
           </div>
           <fieldset class="chips" id="serviceChips">
-            <legend class="chips-legend">I'm interested in:<span class="sr-only"> (required, choose at least one)</span></legend>
-            <label class="chip" style="--c:var(--o);--fg:var(--ink)"><input type="checkbox" value="e-Learning &amp; Video"><span>e-Learning &amp; Video</span></label>
-            <label class="chip" style="--c:var(--t)"><input type="checkbox" value="Brand &amp; Marketing"><span>Brand &amp; Marketing</span></label>
-            <label class="chip" style="--c:var(--g);--fg:var(--ink)"><input type="checkbox" value="Digital Accessibility"><span>Digital Accessibility</span></label>
-            <label class="chip" style="--c:var(--m)"><input type="checkbox" value="Content Globalization"><span>Content Globalization</span></label>
-            <label class="chip" style="--c:#fff;--fg:var(--ink)"><input type="checkbox" value="other" id="serviceOtherChip" aria-controls="serviceOther" aria-describedby="serviceOtherHint"><span>Other</span></label>
-            <span class="sr-only" id="serviceOtherHint">Shows a field to specify the service.</span>
+            <legend class="chips-legend" data-i18n="c.legend">I'm interested in:<span class="sr-only"> (required, choose at least one)</span></legend>
+            <label class="chip" style="--c:var(--o);--fg:var(--ink)"><input type="checkbox" value="e-Learning &amp; Video"><span data-i18n="chip.1">e-Learning &amp; Video</span></label>
+            <label class="chip" style="--c:var(--t)"><input type="checkbox" value="Brand &amp; Marketing"><span data-i18n="chip.2">Brand &amp; Marketing</span></label>
+            <label class="chip" style="--c:var(--g);--fg:var(--ink)"><input type="checkbox" value="Digital Accessibility"><span data-i18n="chip.3">Digital Accessibility</span></label>
+            <label class="chip" style="--c:var(--m)"><input type="checkbox" value="Content Globalization"><span data-i18n="chip.4">Content Globalization</span></label>
+            <label class="chip" style="--c:#fff;--fg:var(--ink)"><input type="checkbox" value="other" id="serviceOtherChip" aria-controls="serviceOther" aria-describedby="serviceOtherHint"><span data-i18n="chip.other">Other</span></label>
+            <span class="sr-only" id="serviceOtherHint" data-i18n="c.otherhint">Shows a field to specify the service.</span>
           </fieldset>
           <!-- los servicios marcados se envían juntos en este campo -->
           <input type="hidden" name="service" id="serviceValue">
-          <label class="sr-only" for="serviceOther" id="serviceOtherLabel" hidden>Which service?</label>
-          <input class="field" name="service_other" id="serviceOther" placeholder="Which service?" hidden>
-          <label class="sr-only" for="fieldMessage">Message</label>
-          <textarea class="field field--area" id="fieldMessage" name="message" placeholder="Message" required></textarea>
+          <label class="sr-only" for="serviceOther" id="serviceOtherLabel" data-i18n="c.which" hidden>Which service?</label>
+          <input class="field" name="service_other" id="serviceOther" placeholder="Which service?" data-i18n-attr="placeholder:c.which" hidden>
+          <label class="sr-only" for="fieldMessage" data-i18n="c.message">Message</label>
+          <textarea class="field field--area" id="fieldMessage" name="message" placeholder="Message" data-i18n-attr="placeholder:c.message" required></textarea>
           <!-- honeypot anti-spam de Web3Forms: oculto para humanos -->
           <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="send" type="submit" id="sendBtn"><span class="send-label">Send</span></button>
+          <button class="send" type="submit" id="sendBtn"><span class="send-label" data-i18n="c.send">Send</span></button>
           <p class="form-status sr-only" id="formStatus" role="status"></p>
         </form>
       </div>
@@ -337,27 +343,28 @@
       <div class="footer-grid">
         <picture><source srcset="assets/img/logo-tts-color.webp" type="image/webp"><img class="footer-logo" src="assets/img/logo-tts-color.png" width="985" height="881" loading="lazy" decoding="async" alt="the typesetter"></picture>
         <div class="footer-col">
-          <h2 class="footer-head">Our offices</h2>
-          <div>Córdoba, Argentina<br><span lang="es">Nazaret 2887, Piso 3 oficina 22</span></div>
-          <div class="footer-office">Florida, USA<br>255 Aragon Avenue, 2nd Floor<br>Coral Gables, 33134</div>
+          <h2 class="footer-head" data-i18n="ft.offices">Our offices</h2>
+          <div data-i18n="ft.cba">Córdoba, Argentina<br><span lang="es">Nazaret 2887, Piso 3 oficina 22</span></div>
+          <div class="footer-office" data-i18n="ft.fl">Florida, USA<br>255 Aragon Avenue, 2nd Floor<br>Coral Gables, 33134</div>
         </div>
         <div class="footer-col">
-          <h2 class="footer-head">Contact us at</h2>
+          <h2 class="footer-head" data-i18n="ft.contact">Contact us at</h2>
           <a class="footer-mail" href="mailto:hello@thetypesetter.com.ar">hello@thetypesetter.com.ar</a>
-          <h2 class="footer-head footer-head--quality">Our Quality Policy</h2>
+          <h2 class="footer-head footer-head--quality" data-i18n="ft.quality">Our Quality Policy</h2>
           <div class="footer-certs">
-            <picture><source srcset="assets/img/tuv-certified.webp" type="image/webp"><img class="footer-cert" src="assets/img/tuv-certified.png" width="1434" height="725" loading="lazy" decoding="async" alt="TÜV Rheinland Certified — ISO 9001:2015, ISO 17100:2015"></picture>
-            <picture><source srcset="assets/img/logo-great-place-to-work.webp" type="image/webp"><img class="footer-gptw" src="assets/img/logo-great-place-to-work.png" width="88" height="161" loading="lazy" decoding="async" alt="Great Place To Work — Certified 2026 Argentina"></picture>
+            <picture><source srcset="assets/img/tuv-certified.webp" type="image/webp"><img class="footer-cert" src="assets/img/tuv-certified.png" width="1434" height="725" loading="lazy" decoding="async" alt="TÜV Rheinland Certified — ISO 9001:2015, ISO 17100:2015" data-i18n-attr="alt:ft.tuv"></picture>
+            <picture><source srcset="assets/img/logo-great-place-to-work.webp" type="image/webp"><img class="footer-gptw" src="assets/img/logo-great-place-to-work.png" width="88" height="161" loading="lazy" decoding="async" alt="Great Place To Work — Certified 2026 Argentina" data-i18n-attr="alt:ft.gptw"></picture>
           </div>
         </div>
       </div>
       <div class="footer-bar">
-        <span>© 2026 The Typesetter. All rights reserved.</span>      </div>
+        <span data-i18n="ft.copy">© 2026 The Typesetter. All rights reserved.</span>      </div>
     </footer>
 
   </div>
 </div>
 
+<script src="js/i18n.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

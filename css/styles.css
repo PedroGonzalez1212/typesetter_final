@@ -247,6 +247,55 @@ textarea::placeholder { color: #d9d9d4; }
 .nav-link:focus-visible .nav-label { color: #fff; }
 .nav-link:focus-visible { outline: none; }
 
+/* ---------- Selector de idioma (EN / ES) ---------- */
+.lang-switch {
+  --lh: 32px;
+  position: absolute;
+  z-index: 2;
+  right: 32px;
+  bottom: 32px;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  height: var(--lh);
+  padding: 2px;
+  box-sizing: content-box;
+  border: 1.5px solid #111;
+  border-radius: 999px;
+  background: #fff;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .12));
+}
+/* Opción B: arriba a la derecha, bajo las bandas (agregar class="lang-switch lang-switch--top") */
+.lang-switch--top { bottom: auto; top: calc(52px + 44px); right: 48px; }
+.lang-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(50% - 2px);
+  height: var(--lh);
+  border-radius: 999px;
+  background: var(--t);
+  transition: transform .35s cubic-bezier(.6, 0, .2, 1), background-color .35s ease;
+}
+.lang-switch[data-lang="es"] .lang-thumb { transform: translateX(100%); background: var(--m); }
+.lang-opt {
+  position: relative;
+  min-width: 46px;
+  height: var(--lh);
+  padding: 0 4px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font: 600 15px/1 'Titillium Web', system-ui, sans-serif;
+  letter-spacing: .06em;
+  cursor: pointer;
+  transition: color .25s ease;
+}
+.lang-opt[aria-pressed="true"] { color: #fff; cursor: default; }
+.lang-opt[aria-pressed="false"]:hover { color: var(--t); }
+.lang-switch[data-lang="en"] .lang-opt[aria-pressed="false"]:hover { color: var(--m); }
+.lang-opt:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+
 /* ---------- Títulos de sección ---------- */
 .expertise-title,
 .method-title,
@@ -862,6 +911,10 @@ textarea::placeholder { color: #d9d9d4; }
     right: 20px;
     top: 168px;
   }
+  /* Español: títulos en dos renglones y textos más largos -> cards más altas */
+  html[lang="es"] .expertise { height: 1307px; }
+  html[lang="es"] .feature { height: 468px; }
+  html[lang="es"] .feature-text { top: 200px; }
 
   /* Methodology */
   .method {
