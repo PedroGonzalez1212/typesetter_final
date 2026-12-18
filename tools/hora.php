@@ -39,13 +39,13 @@ if (function_exists('shell_exec') && !in_array('shell_exec', $disabled, true)) {
 echo "Hora del sistema (date): $osInfo\n\n";
 
 echo "LAUNCH_TIMESTAMP según zona de PHP:     $phpTs\n";
-echo "LAUNCH_TIMESTAMP según zona del sistema: " . ($osTs ?? 'n/d') . "\n\n";
+echo "LAUNCH_TIMESTAMP según zona del sistema: " . ($osTs !== null ? $osTs : 'n/d') . "\n\n";
 
 if ($osTs !== null && $osTs !== $phpTs) {
     echo "ATENCION: PHP y el sistema usan zonas distintas. Apache usa la del SISTEMA:\n";
     echo "  -> usa $osTs\n";
 } else {
     echo "Valor a poner en .htaccess (RewriteCond %{TIME} <VALOR):\n";
-    echo "  -> " . ($osTs ?? $phpTs) . "\n";
+    echo "  -> " . ($osTs !== null ? $osTs : $phpTs) . "\n";
 }
 echo "\nVerifica igual con la prueba de staging (LAUNCH.md, paso 3).\n";

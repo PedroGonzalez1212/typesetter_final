@@ -38,8 +38,8 @@ DirectoryIndex index.html
   # -- NO en hora de Argentina salvo que el servidor esté en hora argentina.
   # Obtén el valor correcto con /tools/hora.php. Objetivo: 2026-12-23 11:00 Buenos Aires (UTC-3).
   #   servidor en hora argentina (UTC-3) -> 20261223110000
-  #   servidor en UTC                    -> 20261223140000
-  RewriteCond %{TIME} <20261223110000
+  #   servidor en UTC                    -> 20261223140000   <-- LATIN CLOUD ESTA EN UTC (verificado 18-dic)
+  RewriteCond %{TIME} <20261218200000
   # E=Cache-Control:no-cache es la señal que LiteSpeed usa para no cachear esta respuesta (inocuo en Apache).
   RewriteRule ^ /countdown/index.html [L,E=Cache-Control:no-cache]
 </IfModule>

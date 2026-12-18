@@ -3,7 +3,7 @@
    ---------------------------------------------------------
    CONFIG (editar solo estas constantes)
    ========================================================= */
-const LAUNCH_ISO = '2026-12-23T11:00:00-03:00'; // 23-dic-2026 11:00, Buenos Aires (UTC-3)
+const LAUNCH_ISO = '2026-12-18T17:00:00-03:00'; // STAGING TEST: hoy 17:00 Buenos Aires
 const RELOAD_FIRST_DELAY_MS = 3000;  // espera al llegar a 0 antes del primer reload
 const RELOAD_RETRY_DELAY_MS = 5000;  // espera entre reintentos siguientes
 const MAX_RELOADS = 3;               // tope de reloads automáticos por sesión
