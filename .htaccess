@@ -1,4 +1,5 @@
 DirectoryIndex index.html
+
 # BEGIN COUNTDOWN
 # =====================================================================
 # Puerta de lanzamiento: hasta LAUNCH_TIMESTAMP toda URL muestra /countdown/.
@@ -13,6 +14,9 @@ DirectoryIndex index.html
   # (TTS_NOSTORE se usa más abajo para mandar Cache-Control: no-store)
   RewriteRule ^countdown(/|$) - [E=TTS_NOSTORE:1,L]
   RewriteRule ^tools(/|$)     - [L]
+
+  # robots.txt, sitemap.xml y llms.txt siempre muestran el archivo real (no pasan por la puerta)
+  RewriteRule ^(robots\.txt|sitemap\.xml|llms\.txt)$ - [L]
 
   # --- 2) PREVIEW BYPASS ---
   # Entrar a cualquier URL con ?preview=<TOKEN> guarda una cookie por 1 día
@@ -54,3 +58,8 @@ DirectoryIndex index.html
 #  CacheDisable public /
 #</IfModule>
 # END COUNTDOWN
+
+# STAGING: nunca indexar nada
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
