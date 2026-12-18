@@ -402,6 +402,7 @@ textarea::placeholder { color: #d9d9d4; }
   position: relative;
   text-align: center;
   font-size: 21px;
+  line-height: 1.1;
   font-weight: 700;
   -webkit-text-stroke: 0.4px currentColor;
   color: var(--ink);
@@ -771,6 +772,16 @@ textarea::placeholder { color: #d9d9d4; }
   margin-bottom: 8px;
 }
 .footer-head--quality { margin-top: auto; padding-top: 8px; }
+.footer-qlink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+  transition: text-decoration-color .2s ease, opacity .2s ease;
+}
+.footer-qlink:hover,
+.footer-qlink:focus-visible { text-decoration-color: currentColor; opacity: .75; }
 /* Florida y los certificados comparten línea superior e inferior (48px);
    el sello Great Place To Work sobresale hacia abajo */
 .footer-office { margin-top: auto; padding-top: 16px; box-sizing: content-box; height: 48px; line-height: 16px; }

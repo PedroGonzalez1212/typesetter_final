@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- COUNTDOWN-PAGE -->
+<!--
+  Página de cuenta regresiva. Standalone: todo lo que usa vive en /countdown/.
+  Las rutas son absolutas (/countdown/...) porque el servidor muestra esta página
+  en CUALQUIER URL del sitio (/, /index.html, /loquesea). No las cambies a relativas.
+  El marcador de arriba lo usa tools/check-launch.sh para detectar esta página.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="pageTitle">The Typesetter | Launching soon</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/jpeg" href="/countdown/img/favicon.jpeg">
+  <link rel="preload" href="/countdown/img/logo-tts-color.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="/countdown/fonts/nunito-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/countdown/fonts/titillium-web-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/countdown/countdown.css">
+</head>
+<body class="page">
+
+  <div class="gate" id="gate">
+
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Language" data-lang="en" data-i18n-attr="aria-label:langAria">
+      <span class="lang-switch__thumb" aria-hidden="true"></span>
+      <button class="lang-switch__btn" type="button" data-lang="en" lang="en" aria-pressed="true" aria-label="English"><span>EN</span></button>
+      <button class="lang-switch__btn" type="button" data-lang="es" lang="es" aria-pressed="false" aria-label="Español"><span>ES</span></button>
+    </div>
+
+    <main class="gate__main">
+      <picture>
+        <source srcset="/countdown/img/logo-tts-color.webp" type="image/webp">
+        <img class="gate__logo" src="/countdown/img/logo-tts-color.png" alt="The Typesetter" width="985" height="881">
+      </picture>
+
+      <p class="gate__eyebrow" data-i18n="eyebrow">Our website is under construction.</p>
+
+      <h1 class="gate__title" data-i18n="title">We’re building<br><strong class="gate__title-strong">something new</strong>.</h1>
+
+      <p class="gate__text" data-i18n="text">For 20 years, we’ve taken on the complex side of global content so our clients don’t have to. Now we’re adding video production and brand &amp; marketing to what we already do best.</p>
+
+      <!-- Contador -->
+      <div class="countdown" id="countdown" role="timer" aria-label="Time left until launch" data-i18n-attr="aria-label:timerAria">
+        <div class="countdown__unit countdown__unit--green">
+          <span class="countdown__value" data-unit="days">00</span>
+          <span class="countdown__label" data-i18n="days">Days</span>
+        </div>
+        <div class="countdown__unit countdown__unit--magenta">
+          <span class="countdown__value" data-unit="hours">00</span>
+          <span class="countdown__label" data-i18n="hours">Hours</span>
+        </div>
+        <div class="countdown__unit countdown__unit--teal">
+          <span class="countdown__value" data-unit="minutes">00</span>
+          <span class="countdown__label" data-i18n="minutes">Min</span>
+        </div>
+        <div class="countdown__unit countdown__unit--orange">
+          <span class="countdown__value" data-unit="seconds">00</span>
+          <span class="countdown__label" data-i18n="seconds">Sec</span>
+        </div>
+      </div>
+
+      <!-- Resumen para lectores de pantalla: se actualiza una vez por minuto, no cada segundo -->
+      <p class="u-visually-hidden" id="countdownSr" aria-live="polite"></p>
+
+      <!-- Estados: "Lanzando…" y "Actualiza la página". Los maneja countdown.js -->
+      <p class="gate__status" id="status" role="status" hidden></p>
+
+      <ul class="tags">
+        <li class="tags__item tags__item--green" data-i18n="tag1">Content Globalization</li>
+        <li class="tags__item tags__item--magenta" data-i18n="tag2">Digital Accessibility</li>
+        <li class="tags__item tags__item--teal" data-i18n="tag3">Video Production</li>
+        <li class="tags__item tags__item--orange" data-i18n="tag4">Brand &amp; Marketing</li>
+      </ul>
+
+      <!-- TODO: confirmar la URL real de LinkedIn -->
+      <a class="button" href="https://www.linkedin.com/company/the-typesetter/" target="_blank" rel="noopener">
+        <svg class="button__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
+        </svg>
+        <span data-i18n="linkedin">Find us on LinkedIn</span>
+      </a>
+    </main>
+
+  </div>
+
+  <!-- Barra de 4 colores al pie -->
+  <div class="colorbar" aria-hidden="true">
+    <span class="colorbar__seg colorbar__seg--green"></span>
+    <span class="colorbar__seg colorbar__seg--magenta"></span>
+    <span class="colorbar__seg colorbar__seg--teal"></span>
+    <span class="colorbar__seg colorbar__seg--orange"></span>
+  </div>
+
+  <noscript>
+    <p class="gate__noscript">JavaScript is needed to show the countdown. / Se necesita JavaScript para mostrar la cuenta regresiva.</p>
+  </noscript>
+
+  <script src="/countdown/countdown.js"></script>
+</body>
+</html>

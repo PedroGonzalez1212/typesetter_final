@@ -143,8 +143,19 @@
       [o[0] + (gr - o[0]) * 0.35, hero.b - 50],
       [gr, Math.min(hero.b + 20, exTitle.t)],
       [gr, grid.t + 30],
-      [gr, grid.b - 20],
     ];
+    // Expertise: en mobile (tarjetas apiladas) la línea zigzaguea por
+    // detrás de las tarjetas y asoma en los espacios entre ellas, en
+    // vez de correr pegada a un costado
+    const cards = exCards.map(R);
+    if (cards.length > 1 && cards[1].t > cards[0].b - 1) {
+      for (let k = 0; k < cards.length - 1; k++) {
+        pts.push([k % 2 === 0 ? gl : gr, (cards[k].b + cards[k + 1].t) / 2]);
+      }
+      pts.push([(cards.length - 1) % 2 ? gr : gl, grid.b - 20]);
+    } else {
+      pts.push([gr, grid.b - 20]);
+    }
 
     // 2) Features: zigzag entre tarjetas apiladas (mobile) o
     //    bajando por un costado si están en fila (tablet)

@@ -1,0 +1,147 @@
+DirectoryIndex index.html
+
+# BEGIN TYPESETTER SEO
+# Merge into the live .htaccess (production only). Do NOT copy to staging.
+# Generated 2026-11-25. Test every rule on staging first (see SEO_AUDIT.md > Deploy checklist).
+# If the live file already has http->https or www rules, remove them: this block replaces them
+# so every variant reaches https://www.thetypesetter.com.ar/ in ONE hop (308).
+
+# ---------- Canonical host + HTTPS (single hop, 308) ----------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # apex (http or https) -> https://www
+  RewriteCond %{HTTP_HOST} ^thetypesetter\.com\.ar$ [NC]
+  RewriteRule ^ https://www.thetypesetter.com.ar%{REQUEST_URI} [R=308,L]
+
+  # www over plain http -> https://www
+  RewriteCond %{HTTP_HOST} ^www\.thetypesetter\.com\.ar$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://www.thetypesetter.com.ar%{REQUEST_URI} [R=308,L]
+</IfModule>
+
+# BEGIN COUNTDOWN
+# =====================================================================
+# Puerta de lanzamiento: hasta LAUNCH_TIMESTAMP toda URL muestra /countdown/.
+# Debe ir ARRIBA DE TODO en el .htaccess de la raíz. No toca otras reglas.
+# Para quitarla: borrar todo desde "# BEGIN COUNTDOWN" hasta "# END COUNTDOWN".
+# Ver LAUNCH.md.
+# =====================================================================
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # --- 1) Nunca bloquear la propia página de cuenta regresiva ni /tools/ ---
+  # (TTS_NOSTORE se usa más abajo para mandar Cache-Control: no-store)
+  RewriteRule ^countdown(/|$) - [E=TTS_NOSTORE:1,L]
+  RewriteRule ^tools(/|$)     - [L]
+
+  # robots.txt, sitemap.xml y llms.txt siempre muestran el archivo real (no pasan por la puerta)
+  RewriteRule ^(robots\.txt|sitemap\.xml|llms\.txt)$ - [L]
+
+  # --- 2) PREVIEW BYPASS ---
+  # Entrar a cualquier URL con ?preview=<TOKEN> guarda una cookie por 1 día
+  # (1440 min) y deja pasar esa petición. Ej: https://www.tudominio.com/?preview=ba69b58812e36910
+  # Token de 16 caracteres: ba69b58812e36910  (cámbialo en las DOS líneas si se filtra)
+  RewriteCond %{QUERY_STRING} (^|&)preview=ba69b58812e36910(&|$)
+  RewriteRule ^ - [CO=tts_preview:ba69b58812e36910:%{HTTP_HOST}:1440:/,L]
+  # Si la cookie no se llegara a guardar (hosting que no expande %{HTTP_HOST} en CO),
+  # alternativa equivalente (reemplaza la línea CO de arriba por estas dos):
+  #   RewriteRule ^ - [E=TTS_SETPREVIEW:1,L]
+  #   Header always add Set-Cookie "tts_preview=ba69b58812e36910; Path=/; Max-Age=86400; HttpOnly; SameSite=Lax" env=TTS_SETPREVIEW
+
+  # Quien ya tiene la cookie pasa directo al sitio real
+  RewriteCond %{HTTP_COOKIE} (^|;\s*)tts_preview=ba69b58812e36910(;|$)
+  RewriteRule ^ - [L]
+
+  # --- 3) LA PUERTA ---
+  # LAUNCH_TIMESTAMP (UNA sola línea, formato YYYYMMDDhhmmss) en HORA LOCAL DEL SERVIDOR
+  # -- NO en hora de Argentina salvo que el servidor esté en hora argentina.
+  # Obtén el valor correcto con /tools/hora.php. Objetivo: 2026-12-23 11:00 Buenos Aires (UTC-3).
+  #   servidor en hora argentina (UTC-3) -> 20261223110000
+  #   servidor en UTC                    -> 20261223140000
+  RewriteCond %{TIME} <20261223110000
+  # E=Cache-Control:no-cache es la señal que LiteSpeed usa para no cachear esta respuesta (inocuo en Apache).
+  RewriteRule ^ /countdown/index.html [L,E=Cache-Control:no-cache]
+</IfModule>
+
+# --- 4) Sin caché para /countdown/ y para lo que sirve la puerta ---
+# (la respuesta de la puerta es /countdown/index.html, que también activa TTS_NOSTORE)
+<IfModule mod_headers.c>
+  Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0" env=TTS_NOSTORE
+  Header always set X-Robots-Tag "noindex, nofollow" env=TTS_NOSTORE
+  Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0" env=REDIRECT_TTS_NOSTORE
+  Header always set X-Robots-Tag "noindex, nofollow" env=REDIRECT_TTS_NOSTORE
+</IfModule>
+# Si el hosting usa LiteSpeed Cache y aun así cachea la puerta, descomenta (ojo: afecta a todo el sitio,
+# así que bórralo junto con el bloque después del lanzamiento):
+#<IfModule LiteSpeed>
+#  CacheDisable public /
+#</IfModule>
+# END COUNTDOWN
+
+# (TYPESETTER SEO, continued)
+# ---------- Errors ----------
+ErrorDocument 404 /404.html
+
+# ---------- Content types ----------
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+  AddType application/manifest+json .webmanifest
+</IfModule>
+<FilesMatch "^(robots|llms)\.txt$">
+  ForceType "text/plain; charset=utf-8"
+</FilesMatch>
+
+# Working docs must never be public
+<FilesMatch "\.md$">
+  Require all denied
+</FilesMatch>
+
+# ---------- Compression ----------
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml application/xml application/javascript text/javascript application/json image/svg+xml application/manifest+json
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript text/javascript application/json image/svg+xml application/manifest+json
+</IfModule>
+
+# ---------- Cache-Control ----------
+<IfModule mod_headers.c>
+  # HTML + root files: no-cache until launch
+  # restore to public, max-age=300 after launch
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache, max-age=0"
+  </FilesMatch>
+
+  # Fonts: file names are versioned (rename the file if it ever changes) -> long + immutable
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Hashed/versioned CSS & JS (e.g. styles.3f9a1c2b.css) -> long + immutable
+  <FilesMatch "\.[0-9a-f]{8,}\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Today's CSS/JS are NOT hashed -> 1 week, must revalidate
+  <FilesMatch "^(styles|responsive|main)\.(css|js)$">
+    Header set Cache-Control "public, max-age=604800, must-revalidate"
+  </FilesMatch>
+
+  # Images / video: same file names may be replaced -> 30 days
+  <FilesMatch "\.(png|jpe?g|webp|avif|svg|ico|mp4|webm)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+
+  # ---------- Security headers (no rendering impact) ----------
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # CSP: REPORT-ONLY (does not block anything). Check the browser console, then decide.
+  # Fonts are self-hosted, so no Google Fonts origins are needed.
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src https://api.web3forms.com; form-action https://api.web3forms.com; base-uri 'self'; frame-ancestors 'self'"
+</IfModule>
+# END TYPESETTER SEO
