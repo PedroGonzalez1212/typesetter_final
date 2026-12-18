@@ -1,6 +1,6 @@
 # Lanzamiento con cuenta regresiva (Latin Cloud, cPanel)
 
-Objetivo: **23-dic-2026 11:00 (Buenos Aires, UTC-3)**. Hasta esa hora, toda URL muestra `/countdown/`.
+Objetivo: **22-dic-2026 11:00 (Buenos Aires, UTC-3)**. Hasta esa hora, toda URL muestra `/countdown/`.
 A partir de ahí el servidor sirve el sitio real, sin que nadie haga nada.
 
 > **No subas este archivo (`LAUNCH.md`) al servidor.** Contiene instrucciones internas. Si el bloque
@@ -21,14 +21,14 @@ El **token de preview** está en el `.htaccess` (aparece en 3 líneas). Quien lo
 
 1. Sube la carpeta `tools/` y abre `https://TU-DOMINIO/tools/hora.php`.
 2. Anota el valor de **LAUNCH_TIMESTAMP** que indica. Si "PHP" y "sistema" difieren, usa el del **sistema**: Apache usa la zona del sistema operativo, no la de PHP.
-3. Valores de referencia: servidor en hora argentina → `20261223110000`; servidor en UTC → `20261223140000`.
+3. Valores de referencia: servidor en hora argentina → `20261222110000`; servidor en UTC → `20261222140000`.
 
 ## 2. Configurar LAUNCH_TIMESTAMP
 
 En `.htaccess`, edita **una sola línea** (formato `YYYYMMDDhhmmss`, hora **local del servidor**):
 
 ```apache
-RewriteCond %{TIME} <20261223110000
+RewriteCond %{TIME} <20261222110000
 ```
 
 El valor por defecto asume servidor en hora argentina. **Confírmalo con el paso 1.**
@@ -70,7 +70,7 @@ En cPanel → **Administrador de archivos** → activa "Mostrar archivos ocultos
 **Opción A, rápida (desactiva la puerta y deja el sitio real a la vista):** cambia la línea
 
 ```apache
-RewriteCond %{TIME} <20261223110000
+RewriteCond %{TIME} <20261222110000
 ```
 
 por
@@ -92,3 +92,5 @@ Cuando el sitio real ya esté funcionando:
 3. Borra la carpeta `/tools/`.
 4. Purga cachés (LiteSpeed, CDN, navegador).
 5. Comprueba que `/countdown/` y `/tools/` dan 404.
+
+> **Verificado 18-dic-2026:** el servidor web de Latin Cloud usa hora ARGENTINA para %{TIME} (aunque la consola SSH muestre UTC). Cada cambio en .htaccess tarda ~30 s en aplicarse. Lanzamiento movido al **martes 22-dic 11:00**.
